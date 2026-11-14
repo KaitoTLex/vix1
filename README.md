@@ -39,6 +39,13 @@ nix build path:.#nvim
 ./result/bin/nvim
 ```
 
+Run this checkout directly with `nix run .`, or run `nix develop -c vim` to use
+the configured Vim alias in the flake's development shell. Both load this
+flake's bundled Lua configuration.
+
+On Linux, `nix flake check` builds the configured editor and runs its headless
+startup and real-terminal regression tests in the Nix build environment.
+
 To open a new **fullscreen Kitty window**, use `nix run path:.#fullscreen`.
 File arguments are supported: `nix run path:.#fullscreen -- ./flake.nix`.
 This launcher requests fullscreen only for its own window; starting `nvim` inside

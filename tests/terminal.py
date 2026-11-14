@@ -217,6 +217,55 @@ class Terminal:
             )
             time.sleep(0.05)
 
+    def check_headless(self, file):
+        self.stage = "configured headless file startup"
+        script = """
+lua vim.defer_fn(function()
+  local ok, err = pcall(function()
+    assert(nixCats('general') == true, 'Bundled nixCats configuration did not load')
+    assert(vim.g.mapleader == ' ', 'Configured leader did not load')
+    assert(vim.fn.maparg('<leader>slop', 'n') ~= '', 'OpenCode mapping did not load')
+    assert(vim.fn.executable('git') == 1, 'Git is missing from the package runtime')
+    assert(vim.fn.executable('curl') == 1, 'curl is missing from the package runtime')
+    assert(vim.fn.isdirectory('.git') == 1, 'Git could not initialize the fixture project')
+    assert(#vim.api.nvim_list_uis() == 0, 'Expected headless startup')
+    assert(vim.v.errmsg == '', vim.v.errmsg)
+    local messages = vim.api.nvim_exec2('messages', {output = true}).output
+    assert(not messages:match('Error') and not messages:match('stack traceback'), messages)
+  end)
+  if not ok then
+    io.stderr:write(tostring(err) .. '\\n')
+  end
+  vim.cmd('cquit ' .. (ok and 0 or 1))
+end, 500)
+"""
+        result = subprocess.run(
+            [
+                self.executable,
+                "--headless",
+                "-i",
+                "NONE",
+                "--cmd",
+                "let g:loaded_wakatime = 1",
+                "--cmd",
+                "call system(['git', 'init', '--quiet'])",
+                str(file),
+                "-c",
+                script,
+            ],
+            cwd=self.root,
+            env=self.env,
+            capture_output=True,
+            text=True,
+            timeout=10,
+        )
+        output = result.stdout + result.stderr
+        check(
+            result.returncode == 0 and not ERROR_PATTERN.search(output),
+            f"Configured headless startup failed ({result.returncode}):\n{output}",
+        )
+        print("PASS configured headless file startup", flush=True)
+
     def drain(self):
         pending = b""
         replies = {
@@ -417,6 +466,7 @@ def regress(terminal):
     first, second = terminal.root / "alpha.txt", terminal.root / "beta.txt"
     first.write_text("First local regression fixture.\n")
     second.write_text("Second local regression fixture.\n")
+    terminal.check_headless(first)
     terminal.start()
     terminal.wait(
         "startup dashboard has a real 160x48 UI and no tree",

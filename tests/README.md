@@ -1,5 +1,14 @@
 # Terminal Regressions
 
+Build this flake and run its configured startup and terminal checks on Linux:
+
+```sh
+nix flake check
+```
+
+The check builds and tests the flake's own Neovim package in the Nix build
+environment. It needs no installed Neovim or user configuration.
+
 Run against an already-built, configured executable:
 
 ```sh
@@ -24,7 +33,8 @@ An inherited seccomp filter denies non-Unix network sockets for the runner,
 Neovim, RPC clients, and plugin jobs. The actual SSH menu is opened and canceled;
 no remote action, hostname, or network service is used.
 
-Coverage includes dashboard startup, automatic and manually toggled explorer
+Coverage includes configured headless file startup (including the OpenCode
+mapping), dashboard startup, automatic and manually toggled explorer
 layout, both responsive size thresholds, file focus, rendered bufferline entries,
 literal buffer-cycle keystrokes, safe cancellation of unsaved bufferline closes,
 wide/narrow directory editing in full-width Oil, homepage/file tab switching, the

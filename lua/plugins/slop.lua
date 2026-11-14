@@ -1,9 +1,9 @@
 return {
-  "opencode.nvim",
+  "opencode-nvim",
   after = function()
     require("lz.n").trigger_load("toggleterm.nvim")
     local opencode_terminal = require("toggleterm.terminal").Terminal:new({
-      cmd = "opencode --port",
+      cmd = "opencode",
       count = 101,
       direction = "float",
       display_name = "opencode",
@@ -20,7 +20,7 @@ return {
 
     -- Recommended/example keymaps
     vim.keymap.set({ "n", "x" }, "<Leader>oa", function()
-      require("opencode").ask("@this: ", { submit = true })
+      require("opencode").ask("@this: ")
     end, { desc = "Ask opencode…" })
     vim.keymap.set({ "n", "x" }, "<Leader>oe", function()
       require("opencode").select()
@@ -30,18 +30,12 @@ return {
     end, { desc = "Toggle opencode" })
 
     vim.keymap.set({ "n", "x" }, "go", function()
-      return require("opencode").operator("@this ")
-    end, { desc = "Add range to opencode", expr = true })
+      -- trailing "..." opens ask() first: a bare prompt would submit immediately
+      return require("opencode").operator("@this ...")
+    end, { desc = "Ask opencode about range", expr = true })
     vim.keymap.set("n", "goo", function()
-      return require("opencode").operator("@this ") .. "_"
-    end, { desc = "Add line to opencode", expr = true })
-
-    vim.keymap.set("n", "<S-C-u>", function()
-      require("opencode").command("session.half.page.up")
-    end, { desc = "Scroll opencode up" })
-    vim.keymap.set("n", "<S-C-d>", function()
-      require("opencode").command("session.half.page.down")
-    end, { desc = "Scroll opencode down" })
+      return require("opencode").operator("@this ...") .. "_"
+    end, { desc = "Ask opencode about line", expr = true })
 
     -- You may want these if you use the opinionated `<C-a>` and `<C-x>` keymaps above — otherwise consider `<leader>o…` (and remove terminal mode from the `toggle` keymap)
     vim.keymap.set("n", "+", "<C-a>", { desc = "Increment under cursor", noremap = true })

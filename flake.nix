@@ -4,9 +4,15 @@
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
     nixCats.url = "github:BirdeeHub/nixCats-nvim";
-    # pinned by rev so `nix flake update` can't move opencode (1.19.0) and
-    # opencode.nvim (1.0.2): bump them together by editing this rev
-    nixpkgs-opencode.url = "github:nixos/nixpkgs/f20cd90e28fe0403873f473b29e42662cd86e8c4";
+    # pinned by rev so `nix flake update` can't move opencode (2.2.5) and
+    # opencode.nvim away from each other: bump them together by editing both revs.
+    # opencode.nvim comes from main because its only release (1.0.2, the one in
+    # nixpkgs) speaks the v1 API; switch to a tag once 2.0.0 is released
+    nixpkgs-opencode.url = "github:nixos/nixpkgs/df1e6651c16c38563a164037647a5f00704b3e41";
+    plugins-opencode-nvim = {
+      url = "github:nickjvandyke/opencode.nvim/4851ae503585dc5142ad66a98e8952a74e1f7b3a";
+      flake = false;
+    };
 
     plugins-blink-ripgrep = {
       url = "github:mikavilpas/blink-ripgrep.nvim";
@@ -61,6 +67,10 @@
         pkgs.writeText "opencode.json" (
           builtins.toJSON {
             "$schema" = "https://opencode.ai/config.json";
+            # persistent SSH sessions for the agent (bifrost_connect/exec/upload/...);
+            # opencode fetches it from npm at startup. Servers live in
+            # ~/.config/opencode/bifrost.json, auth goes through ssh-agent
+            plugin = [ "opencode-bifrost@3.2.8" ];
             provider.kaoshung = {
               npm = "@ai-sdk/openai-compatible";
               name = "kaoshung";
@@ -112,6 +122,8 @@
             general = with pkgs; [
               # essential
               ripgrep
+              git
+              curl
               python313Packages.pylatexenc
               python313Packages.pynvim
               python313
@@ -222,6 +234,7 @@
           optionalPlugins = {
             gitPlugins = with pkgs.neovimPlugins; [
               blink-ripgrep
+              opencode-nvim
               pomo-nvim
               remote-ssh
             ];
@@ -277,7 +290,6 @@
               rose-pine
               oxocarbon-nvim
               kanagawa-nvim
-              (opencodePkgs pkgs).vimPlugins.opencode-nvim
             ];
           };
 
@@ -368,6 +380,20 @@
           program = "${fullscreenLauncher}/bin/nvim-fullscreen";
           meta.description = "Open Neovim in a fullscreen Kitty window";
         };
+
+        checks =
+          nixpkgs.lib.optionalAttrs
+            (builtins.elem system [
+              "x86_64-linux"
+              "aarch64-linux"
+            ])
+            {
+              nvim = pkgs.runCommand "nvim-regressions" { nativeBuildInputs = [ pkgs.python3 ]; } ''
+                mkdir -p /tmp/opencode
+                python3 ${./tests/terminal.py} ${defaultPackage}/bin/nvim
+                touch "$out"
+              '';
+            };
 
         devShells = {
           default = pkgs.mkShell {

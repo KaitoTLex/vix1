@@ -183,6 +183,10 @@ return {
     "neocord",
     event = "BufEnter",
     after = function()
+      -- Discord presence requires a UI; Neocord's GUI detection fails headlessly.
+      if #vim.api.nvim_list_uis() == 0 then
+        return
+      end
       require("neocord").setup({
         editing_text = "Hacking %s",
         logo_tooltip = "The One True Text Editor",
