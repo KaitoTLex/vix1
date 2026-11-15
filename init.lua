@@ -1,7 +1,15 @@
 vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
 
-if os.getenv("TERM") == "xterm-kitty" then
+-- Only hook into kitty when we're actually inside a local kitty window with the
+-- kitty binary available. Over SSH, TERM=xterm-kitty is forwarded but the
+-- server (often headless) has no kitty executable, and `kitty @` couldn't reach
+-- the client's terminal anyway.
+if
+  os.getenv("TERM") == "xterm-kitty"
+  and os.getenv("KITTY_WINDOW_ID") ~= nil
+  and vim.fn.executable("kitty") == 1
+then
   require("scripts.chameleon").setup()
   require("scripts.kitty-padding").setup()
 end
