@@ -67,10 +67,6 @@
         pkgs.writeText "opencode.json" (
           builtins.toJSON {
             "$schema" = "https://opencode.ai/config.json";
-            # persistent SSH sessions for the agent (bifrost_connect/exec/upload/...);
-            # opencode fetches it from npm at startup. Servers live in
-            # ~/.config/opencode/bifrost.json, auth goes through ssh-agent
-            plugin = [ "opencode-bifrost@3.2.8" ];
             provider.kaoshung = {
               npm = "@ai-sdk/openai-compatible";
               name = "kaoshung";
