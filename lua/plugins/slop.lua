@@ -25,9 +25,15 @@ return {
     vim.keymap.set({ "n", "x" }, "<Leader>oe", function()
       require("opencode").select()
     end, { desc = "Execute opencode action…" })
-    vim.keymap.set({ "n", "t" }, "<Leader>slop", function()
+
+    local function toggle_opencode()
       opencode_terminal:toggle()
-    end, { desc = "Toggle opencode" })
+    end
+
+    -- A terminal-mode <Leader> mapping makes Neovim pause after every Space
+    -- typed into OpenCode while it waits to see whether <Leader>slop follows.
+    vim.keymap.set("n", "<Leader>slop", toggle_opencode, { desc = "Toggle opencode" })
+    vim.keymap.set({ "n", "t" }, "<C-.>", toggle_opencode, { desc = "Toggle opencode" })
 
     vim.keymap.set({ "n", "x" }, "go", function()
       -- trailing "..." opens ask() first: a bare prompt would submit immediately

@@ -4,11 +4,12 @@
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
     nixCats.url = "github:BirdeeHub/nixCats-nvim";
-    # pinned by rev so `nix flake update` can't move opencode (2.2.5) and
-    # opencode.nvim away from each other: bump them together by editing both revs.
+    # pinned by rev so `nix flake update` can't move opencode (2.4.3, see
+    # opencodePackage) and opencode.nvim away from each other: bump them together
+    # by editing both revs.
     # opencode.nvim comes from main because its only release (1.0.2, the one in
     # nixpkgs) speaks the v1 API; switch to a tag once 2.0.0 is released
-    nixpkgs-opencode.url = "github:nixos/nixpkgs/df1e6651c16c38563a164037647a5f00704b3e41";
+    nixpkgs-opencode.url = "github:nixos/nixpkgs/478c8314389ef60a6286b825d8ab363ab62f73bd";
     plugins-opencode-nvim = {
       url = "github:nickjvandyke/opencode.nvim/4851ae503585dc5142ad66a98e8952a74e1f7b3a";
       flake = false;
@@ -59,6 +60,22 @@
           "SymbolServer"
         ];
       opencodePkgs = pkgs: inputs.nixpkgs-opencode.legacyPackages.${pkgs.stdenv.hostPlatform.system};
+      # nixpkgs-opencode packages 2.4.1 (cached). These are the only values
+      # NixOS/nixpkgs#596779 (2.4.1 -> 2.4.3, unmerged) changes; drop the override
+      # once nixpkgs-opencode moves to a rev that has 2.4.3
+      opencodePackage =
+        pkgs:
+        (opencodePkgs pkgs).opencode.overrideAttrs (prev: {
+          version = "2.4.3";
+          src = prev.src.override { hash = "sha256-pNxwS2rlG+P3513tUl2XojZBLzbMfaO3gr/EkgYZgfA="; };
+          node_modules = prev.node_modules.overrideAttrs {
+            outputHash =
+              if pkgs.stdenv.hostPlatform.isDarwin then
+                "sha256-P9m3xEXxzIYsKtfc8udM9fIdsOFPa824SNxgBfmHHY4="
+              else
+                "sha256-9xt5sfN+IaNltITuhitVM2ffRZZgFcwDLlxTu1H7bWY=";
+          };
+        });
       # merged over ~/.config/opencode by OPENCODE_CONFIG, so global settings still apply.
       # kaoshung's API has no auth and stays on its loopback: reach it through
       # kaoshung-llm-tunnel.service (127.0.0.1:8090), never a LAN address
@@ -125,7 +142,7 @@
               python313
               tree-sitter
               fd
-              (opencodePkgs pkgs).opencode
+              (opencodePackage pkgs)
               openssh
               rsync
               coreutils

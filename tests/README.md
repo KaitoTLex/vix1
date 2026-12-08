@@ -34,6 +34,7 @@ Neovim, RPC clients, and plugin jobs. The actual SSH menu is opened and canceled
 no remote action, hostname, or network service is used.
 
 Coverage includes configured headless file startup (including the OpenCode
+normal/terminal toggle mappings and the absence of a terminal-mode leader
 mapping), dashboard startup, automatic and manually toggled explorer
 layout, both responsive size thresholds, file focus, rendered bufferline entries,
 literal buffer-cycle keystrokes, safe cancellation of unsaved bufferline closes,

@@ -202,6 +202,39 @@ full-width browser, including in narrow terminals.
 | `<leader>ts` | Terminal select |
 | `<C-j>` | Toggle `just` runner |
 
+### OpenCode (opencode.nvim)
+
+| Key | Mode | Action |
+|-----|------|--------|
+| `<leader>slop` | Normal | Toggle OpenCode |
+| `<C-.>` | Normal, terminal | Toggle OpenCode without delaying terminal input |
+| `<leader>oa` | Normal, visual | Ask OpenCode about the cursor position or selection |
+| `<leader>oe` | Normal, visual | Choose an OpenCode action/prompt |
+| `go{motion}` / `go` | Normal / visual | Ask about a motion range / selection |
+| `goo` | Normal | Ask about the current line |
+| `+` / `-` | Normal | Increment/decrement the number under the cursor |
+
+The toggle deliberately has no terminal-mode `<leader>` mapping. Otherwise
+Neovim would wait after every Space typed into OpenCode to see whether the rest
+of `<leader>slop` follows. Use `<C-.>` to leave the embedded terminal.
+
+Inside OpenCode's own TUI, the default leader is `<C-x>`:
+
+| Key | Action |
+|-----|--------|
+| `<C-p>` | Command palette |
+| `<C-x>` then `n` / `l` | New session / list sessions |
+| `<C-x>` then `m` / `a` | Select model / agent |
+| `<S-Tab>` / `<C-t>` | Cycle agent / model variant |
+| `<Esc>` | Interrupt the current session |
+| `<CR>` / `<S-CR>` or `<C-j>` | Submit prompt / insert newline |
+| `<C-x>` then `e` | Open the prompt in an external editor |
+| `<C-x>` then `u` / `r` | Undo / redo message |
+| `<C-x>` then `y` | Copy message |
+| `<C-c>`, `<C-d>`, or `<C-x>` then `q` | Exit OpenCode |
+
+See the [full OpenCode keybind reference](https://opencode.ai/docs/keybinds).
+
 ### Git (Gitsigns + Neogit)
 
 | Key | Action |
