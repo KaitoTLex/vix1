@@ -29,6 +29,10 @@
       url = "github:inhesrom/remote-ssh.nvim";
       flake = false;
     };
+
+    # the koyori binary and its koyori.nvim runtime come from this one input, so
+    # they always match. No nixpkgs follows: koyori asserts its pinned rustc
+    koyori.url = "github:kaitotlex/koyori";
   };
   outputs =
     {
@@ -60,6 +64,9 @@
           "SymbolServer"
         ];
       opencodePkgs = pkgs: inputs.nixpkgs-opencode.legacyPackages.${pkgs.stdenv.hostPlatform.system};
+      # koyori is packaged for x86_64-linux and aarch64-linux only; elsewhere the
+      # koyori category is off, so its definitions below are never evaluated
+      koyoriPkgs = pkgs: inputs.koyori.packages.${pkgs.stdenv.hostPlatform.system} or null;
       # nixpkgs-opencode packages 2.4.1 (cached). These are the only values
       # NixOS/nixpkgs#596779 (2.4.1 -> 2.4.3, unmerged) changes; drop the override
       # once nixpkgs-opencode moves to a rev that has 2.4.3
@@ -84,6 +91,8 @@
         pkgs.writeText "opencode.json" (
           builtins.toJSON {
             "$schema" = "https://opencode.ai/config.json";
+            # todowrite is off by default: the agent's checklist shows in the TUI sidebar
+            experimental.todo = true;
             provider.kaoshung = {
               npm = "@ai-sdk/openai-compatible";
               name = "kaoshung";
@@ -187,6 +196,7 @@
 
               libnotify
             ];
+            koyori = [ (koyoriPkgs pkgs).koyori ];
           };
 
           environmentVariables = {
@@ -245,6 +255,7 @@
           # plugins which are installed, but not loaded, and will be handled by
           # lz.n (not necessarily lazy loaded)
           optionalPlugins = {
+            koyori = [ (koyoriPkgs pkgs).koyori-nvim ];
             gitPlugins = with pkgs.neovimPlugins; [
               blink-ripgrep
               opencode-nvim
@@ -329,6 +340,7 @@
               general = true;
               gitPlugins = true;
               customPlugins = true;
+              koyori = koyoriPkgs pkgs != null;
               bin = {
                 websocat = "${pkgs.websocat}/bin/websocat";
                 tinymist = "${pkgs.tinymist}/bin/tinymist";
@@ -352,6 +364,7 @@
             categories = {
               general = true;
               gitPlugins = true;
+              koyori = koyoriPkgs pkgs != null;
               nixdExtras = {
                 nixpkgs = inputs.nixpkgs.outPath;
                 flake-path = inputs.self.outPath;

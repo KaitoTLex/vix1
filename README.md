@@ -207,6 +207,7 @@ full-width browser, including in narrow terminals.
 | Key | Mode | Action |
 |-----|------|--------|
 | `<leader>slop` | Normal | Toggle OpenCode |
+| `<C-k>` | Normal | Toggle OpenCode |
 | `<C-.>` | Normal, terminal | Toggle OpenCode without delaying terminal input |
 | `<leader>oa` | Normal, visual | Ask OpenCode about the cursor position or selection |
 | `<leader>oe` | Normal, visual | Choose an OpenCode action/prompt |
@@ -217,6 +218,10 @@ full-width browser, including in narrow terminals.
 The toggle deliberately has no terminal-mode `<leader>` mapping. Otherwise
 Neovim would wait after every Space typed into OpenCode to see whether the rest
 of `<leader>slop` follows. Use `<C-.>` to leave the embedded terminal.
+
+`<C-k>` is unused in Vim's Normal mode, so only Normal mode gets it. In Insert
+and Cmdline mode it still enters a digraph (and jumps to the next snippet
+field), and inside OpenCode or a shell it still deletes to the end of the line.
 
 Inside OpenCode's own TUI, the default leader is `<C-x>`:
 
@@ -233,7 +238,33 @@ Inside OpenCode's own TUI, the default leader is `<C-x>`:
 | `<C-x>` then `y` | Copy message |
 | `<C-c>`, `<C-d>`, or `<C-x>` then `q` | Exit OpenCode |
 
+The flake turns on OpenCode's experimental todo list: on multi-step work the
+agent keeps a checklist, shown in the sidebar (`<C-x>` then `b` toggles it) and
+as a `# Todos` block in the chat whenever it changes.
+
 See the [full OpenCode keybind reference](https://opencode.ai/docs/keybinds).
+
+### Koyori (koyori.nvim)
+
+[koyori](https://github.com/KaitoTLex/koyori), the coding-agent workspace in
+Hakui Koyori's colors, and its matching `koyori.nvim` come from the `koyori`
+flake input. Its flake builds only on x86_64 and aarch64 Linux; elsewhere the
+mapping is absent.
+
+| Key | Mode | Action |
+|-----|------|--------|
+| `<C-;>` | Normal, terminal | Toggle koyori |
+
+It opens in its own float and keeps the same child (and session) across
+toggles. The child belongs to the directory it started in: after changing
+projects, quit it (Esc, then `:q`) and press a key to close the finished
+terminal before opening another. `:KoyoriNew`,
+`:KoyoriReopen` and `:KoyoriClaude` work as described in koyori's
+[Neovim docs](https://github.com/KaitoTLex/koyori/blob/main/docs/neovim.md).
+koyori.nvim's own `mappings` are left off, since they would replace OpenCode's.
+
+Like `<C-.>`, `<C-;>` has no legacy terminal encoding, so it needs a terminal
+that speaks the kitty keyboard protocol, such as kitty.
 
 ### Git (Gitsigns + Neogit)
 

@@ -31,7 +31,12 @@ end
 
 return {
   "obsidian.nvim",
-  ft = { "markdown" },
+  -- Load on the read/new-file event instead of `ft = "markdown"`. lz.n re-fires
+  -- the triggering event after loading a plugin; re-firing FileType makes
+  -- Neovim reload the markdown ftplugin, and its duplicated `sil! nunmap`
+  -- entries leave `v:errmsg` set to E31. This also keeps the plugin out of
+  -- scratch markdown buffers such as LSP hover floats.
+  event = { "BufReadPre *.md", "BufReadPre *.markdown", "BufNewFile *.md", "BufNewFile *.markdown" },
   after = function()
     local workspaces = get_workspaces()
 

@@ -19,6 +19,7 @@ return {
   require("plugins.neogit"),
   require("plugins.obsidian"),
   require("plugins.slop"),
+  require("plugins.koyori"),
   require("plugins.starter"),
   {
     "vim-wakatime",
