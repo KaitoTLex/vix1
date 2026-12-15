@@ -22,11 +22,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1797349953,
-        "narHash": "sha256-J8BXiTYPphheATL2GjWOPEQB+Gu56rcQlXdtH42y+NA=",
+        "lastModified": 1797360253,
+        "narHash": "sha256-3Fl4C2W/EDrHnD75wxPfXrn/p4+toDwxQKlntAS8oKY=",
         "owner": "kaitotlex",
         "repo": "koyori",
-        "rev": "5700428241dbf15d22f2d7ea3eb58941771490d2",
+        "rev": "c24e185b0a5a62d5ef9b3a42836ef56675cb77bf",
         "type": "github"
       },
       "original": {
