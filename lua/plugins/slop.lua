@@ -8,6 +8,14 @@ return {
       direction = "float",
       display_name = "opencode",
       hidden = true,
+      -- <C-k> hides OpenCode from inside it too, replacing OpenCode's own
+      -- delete-to-end-of-line. Only this buffer gets the terminal mapping, so
+      -- shells keep <C-k>; Insert and Cmdline mode keep it for digraphs.
+      on_create = function(term)
+        vim.keymap.set("t", "<C-k>", function()
+          term:toggle()
+        end, { buffer = term.bufnr, desc = "Toggle opencode" })
+      end,
     })
 
     ---@type opencode.Opts
@@ -34,8 +42,6 @@ return {
     -- typed into OpenCode while it waits to see whether <Leader>slop follows.
     vim.keymap.set("n", "<Leader>slop", toggle_opencode, { desc = "Toggle opencode" })
     vim.keymap.set({ "n", "t" }, "<C-.>", toggle_opencode, { desc = "Toggle opencode" })
-    -- Normal mode only: in Insert and Cmdline mode <C-k> enters a digraph, and in
-    -- a terminal it is OpenCode's (and the shell's) delete-to-end-of-line.
     vim.keymap.set("n", "<C-k>", toggle_opencode, { desc = "Toggle opencode" })
 
     vim.keymap.set({ "n", "x" }, "go", function()

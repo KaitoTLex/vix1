@@ -35,8 +35,9 @@ no remote action, hostname, or network service is used.
 
 Coverage includes configured headless file startup (including the `vim.async`
 task manager, the OpenCode normal/terminal toggle mappings, the absence of a
-terminal-mode leader or `<C-k>` mapping, the koyori `<C-;>` toggle and its
-bundled binary), dashboard startup, automatic and manually toggled
+terminal-mode leader mapping, `<C-k>` opening OpenCode and hiding it from
+inside its own terminal only, the koyori `<C-;>` toggle and its bundled
+binary), dashboard startup, automatic and manually toggled
 explorer layout, both responsive size thresholds, file focus, rendered
 bufferline entries, literal buffer-cycle keystrokes, safe cancellation of
 unsaved bufferline closes,

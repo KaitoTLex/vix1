@@ -207,7 +207,7 @@ full-width browser, including in narrow terminals.
 | Key | Mode | Action |
 |-----|------|--------|
 | `<leader>slop` | Normal | Toggle OpenCode |
-| `<C-k>` | Normal | Toggle OpenCode |
+| `<C-k>` | Normal, OpenCode's terminal | Toggle OpenCode |
 | `<C-.>` | Normal, terminal | Toggle OpenCode without delaying terminal input |
 | `<leader>oa` | Normal, visual | Ask OpenCode about the cursor position or selection |
 | `<leader>oe` | Normal, visual | Choose an OpenCode action/prompt |
@@ -219,9 +219,10 @@ The toggle deliberately has no terminal-mode `<leader>` mapping. Otherwise
 Neovim would wait after every Space typed into OpenCode to see whether the rest
 of `<leader>slop` follows. Use `<C-.>` to leave the embedded terminal.
 
-`<C-k>` is unused in Vim's Normal mode, so only Normal mode gets it. In Insert
-and Cmdline mode it still enters a digraph (and jumps to the next snippet
-field), and inside OpenCode or a shell it still deletes to the end of the line.
+`<C-k>` opens OpenCode from Normal mode and hides it again from inside, where
+it replaces OpenCode's own delete-to-end-of-line. Other terminals keep `<C-k>`
+(a shell's kill-line), and Insert and Cmdline mode keep it for digraphs (and
+the next snippet field).
 
 Inside OpenCode's own TUI, the default leader is `<C-x>`:
 
