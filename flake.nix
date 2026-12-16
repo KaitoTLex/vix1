@@ -91,6 +91,9 @@
         pkgs.writeText "opencode.json" (
           builtins.toJSON {
             "$schema" = "https://opencode.ai/config.json";
+            # Don't inherit a local model (e.g. llama.cpp on 127.0.0.1:8080) from
+            # ~/.config/opencode: default to the remote kaoshung model here.
+            model = "kaoshung/Qwen3.8-Flash-Next-Uncensored-exl3-5bpw";
             # todowrite is off by default: the agent's checklist shows in the TUI sidebar
             experimental.todo = true;
             provider.kaoshung = {
