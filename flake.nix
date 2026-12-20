@@ -103,12 +103,18 @@
                 baseURL = "https://mi2.tail7070c8.ts.net/v1";
                 timeout = 1800000;
                 chunkTimeout = 600000;
+                headers."miniidaho-session" = "opencode-kronii";
               };
               models."v41-flash-1214" = {
                 name = "DeepSeek V4.1 Flash 1214 abliterated (mi2)";
                 tool_call = true;
                 reasoning = true;
+                temperature = true;
                 attachment = true;
+                options = {
+                  temperature = 0.6;
+                  top_p = 0.95;
+                };
                 modalities = {
                   input = [
                     "text"
@@ -118,7 +124,7 @@
                 };
                 limit = {
                   context = 1048576;
-                  output = 128000;
+                  output = 32768;
                 };
               };
             };

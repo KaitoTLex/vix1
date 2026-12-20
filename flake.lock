@@ -22,11 +22,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1797360253,
-        "narHash": "sha256-3Fl4C2W/EDrHnD75wxPfXrn/p4+toDwxQKlntAS8oKY=",
+        "lastModified": 1797613301,
+        "narHash": "sha256-Zsce89RogPBBC2IFysmEgNhzpAKLzJpMH9jFeO6Y0oE=",
         "owner": "kaitotlex",
         "repo": "koyori",
-        "rev": "c24e185b0a5a62d5ef9b3a42836ef56675cb77bf",
+        "rev": "cea63dfa5d70ceeed5460c09610f03a08df1b54b",
         "type": "github"
       },
       "original": {
@@ -84,11 +84,11 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1797227151,
-        "narHash": "sha256-ngcVGdmNiR216ZvosPOuNyeOrzyBwdx9WIrsmA9M+b8=",
+        "lastModified": 1797493581,
+        "narHash": "sha256-HMxPvn+E8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "72a34294124e3cd4456561593ca31c92dfe2faa2",
+        "rev": "1e69be93f90631933f1b6cb823bc985c152d2575",
         "type": "github"
       },
       "original": {
@@ -101,11 +101,11 @@
     "plugins-blink-ripgrep": {
       "flake": false,
       "locked": {
-        "lastModified": 1797270098,
-        "narHash": "sha256-8IhmUI5bi+mt24Nx8jTiuXw3OMrpBChA9+rVxh52zsg=",
+        "lastModified": 1797731507,
+        "narHash": "sha256-r6chKjQV6RhyD0ZidvvPLucQpPoBFtDYWfAKn7i08wQ=",
         "owner": "mikavilpas",
         "repo": "blink-ripgrep.nvim",
-        "rev": "c03060e51130df6ec0dfd877fea47cdafe16c882",
+        "rev": "2a564715b8b6d962b8f02ce8b14a43f40851e3c7",
         "type": "github"
       },
       "original": {
