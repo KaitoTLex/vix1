@@ -84,29 +84,28 @@
           };
         });
       # merged over ~/.config/opencode by OPENCODE_CONFIG, so global settings still apply.
-      # kaoshung's API has no auth and stays on its loopback: reach it through
-      # kaoshung-llm-tunnel.service (127.0.0.1:8090), never a LAN address
+      # The abliterated DeepSeek model runs on mi2; Tailscale Serve exposes its
+      # loopback API to the tailnet over HTTPS, never a LAN address.
       opencodeConfig =
         pkgs:
         pkgs.writeText "opencode.json" (
           builtins.toJSON {
             "$schema" = "https://opencode.ai/config.json";
             # Don't inherit a local model (e.g. llama.cpp on 127.0.0.1:8080) from
-            # ~/.config/opencode: default to the remote kaoshung model here.
-            model = "kaoshung/Qwen3.8-Flash-Next-Uncensored-exl3-5bpw";
+            # ~/.config/opencode: default to the remote abliterated model here.
+            model = "mi2/v41-flash-1214";
             # todowrite is off by default: the agent's checklist shows in the TUI sidebar
             experimental.todo = true;
-            provider.kaoshung = {
+            provider.mi2 = {
               npm = "@ai-sdk/openai-compatible";
-              name = "kaoshung";
+              name = "mi2";
               options = {
-                baseURL = "http://127.0.0.1:8090/v1";
-                # nothing streams until a cold prompt prefills, up to 90 s at a full window
+                baseURL = "https://mi2.tail7070c8.ts.net/v1";
                 timeout = 1800000;
                 chunkTimeout = 600000;
               };
-              models."Qwen3.8-Flash-Next-Uncensored-exl3-5bpw" = {
-                name = "Qwen3.8 Flash Next (kaoshung)";
+              models."v41-flash-1214" = {
+                name = "DeepSeek V4.1 Flash 1214 abliterated (mi2)";
                 tool_call = true;
                 reasoning = true;
                 attachment = true;
@@ -118,8 +117,8 @@
                   output = [ "text" ];
                 };
                 limit = {
-                  context = 131072;
-                  output = 32768;
+                  context = 1048576;
+                  output = 128000;
                 };
               };
             };
